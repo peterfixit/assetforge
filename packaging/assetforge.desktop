@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=AssetForge
+Comment=Local-first asset management and optional AssetForge sync
+Exec=assetforge
+Icon=assetforge
+Terminal=false
+Categories=Office;Utility;Database;
+StartupNotify=true

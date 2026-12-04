@@ -1,0 +1,27 @@
+# C++/CMake output
+/build/
+/build-*/
+/dist/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+# Sensitive local data and server review output
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+*.env
+.env
+.env.*
+# Python test bytecode / editors
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.DS_Store
+# Diagnostic logs and bundles
+*.log
+assetforge-diagnostics-*.tar.gz
+assetforge-diagnostics-*.txt

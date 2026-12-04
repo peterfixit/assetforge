@@ -1,0 +1,38 @@
+name: Linux Qt6 build and tests
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+jobs:
+  compile-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake ninja-build pkg-config qt6-base-dev libqt6sql6-sqlite libqrencode-dev
+      - name: Verify logging and diagnostic export
+        run: bash tests/test_logging.sh
+      - name: Test AppImage packaging workflow without downloads
+        run: bash tests/test_appimage_packaging.sh
+      - name: Configure, compile, and run functional tests with full logs
+        run: bash scripts/build.sh
+      - name: Test Qt6 offscreen smoke mode
+        run: QT_QPA_PLATFORM=offscreen build/assetforge --smoke-test
+      - name: Create redacted diagnostics if build fails
+        if: failure()
+        run: bash scripts/make-diagnostics.sh "$RUNNER_TEMP"
+      - name: Upload redacted diagnostic archive if build fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: assetforge-build-logs-redacted
+          path: ${{ runner.temp }}/assetforge-diagnostics-*.tar.gz
+          if-no-files-found: ignore
+      - name: Upload compiled native executable (not a portable AppImage)
+        uses: actions/upload-artifact@v4
+        with:
+          name: assetforge-ubuntu-24.04-native
+          path: build/assetforge
